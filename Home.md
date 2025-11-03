@@ -78,7 +78,7 @@ kubectl exec -t -n cilium-test hacker-- curl -s backend-svc/
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
 metadata:
-  name: "require-mtls-for-backend"
+  name: "require-for-backend"
   namespace: cilium-test
 spec:
   # 1. Selecciona el pod 'backend'
