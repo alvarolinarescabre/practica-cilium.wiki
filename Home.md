@@ -75,7 +75,7 @@ kubectl exec -t -n cilium-test frontend -- curl -s backend-svc/
 3) Comprobemos que el `hacker` también se conecta:
 
 ```yaml
-kubectl exec -t -n cilium-test hacker-- curl -s backend-svc/
+kubectl exec -t -n cilium-test hacker -- curl -s backend-svc/
 ```
 
 4) La **Cilium Network Policy** para evitar que el `hacker` nos pueda atacar:
@@ -108,7 +108,7 @@ kubectl apply -f <fichero-de-la-politica-ciliun>.yaml
 5) Volvemos a revisar que `hacker` no nos puede atacar:
 
 ```yaml
-kubectl exec -t -n cilium-test hacker-- curl -s backend-svc/
+kubectl exec -t -n cilium-test hacker -- curl -s backend-svc/
 ```
 
 6) Y para terminar comprobamos que `frontend` y `backend` se pueden comunicar:
