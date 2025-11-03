@@ -60,6 +60,12 @@ spec:
     command: ["sleep", "3600"]
 ```
 
+- Aplicamos la plantilla anterior:
+
+```yaml
+kubectl apply -f <fichero-de-la-plantilla-anterior>.yaml
+```
+
 2) Ahora comprobamos la conexión entre `frontend` y `backend` de la siguiente manera:
 
 ```yaml
