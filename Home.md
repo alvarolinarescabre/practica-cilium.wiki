@@ -116,3 +116,7 @@ kubectl exec -t -n cilium-test hacker -- curl -s backend-svc/
 ```yaml
 kubectl exec -t -n cilium-test frontend -- curl -s backend-svc/
 ```
+
+7) Basado en la documentación, modifica el **Cilium Network Policy** para que `frontend` no pueda hacer ping a `backend`.
+
+-> [Documentación](https://docs.cilium.io/en/stable/security/policy/#network-policy)
