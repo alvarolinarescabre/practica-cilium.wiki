@@ -445,13 +445,37 @@ kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl http://backend-svc
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
 metadata:
-  name: "allow-egress-to-google"
+  name: "allow-backend-fqdn-proxy"
   namespace: cilium-labs
 spec:
   endpointSelector:
     matchLabels:
-      app: backend
+      app: backend # Esta política se aplica solo a 'backend'
+
   egress:
+  # --- REGLA 1 (Revisada): PROXY DNS ---
+  # Esta regla ahora tiene dos partes:
+  # 1. 'toServices': Permite que el tráfico vaya al Service 'kube-dns'.
+  # 2. 'rules: dns': Le dice a Cilium que intercepte y actúe
+  #    como proxy en todas las peticiones DNS (matchPattern: "*").
+  #
+  # Esta intercepción es lo que le permite a Cilium aprender
+  # las IPs para la Regla 2.
+  - toServices:
+    - k8sService:
+        serviceName: kube-dns
+        namespace: kube-system
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: UDP
+      rules:
+        dns:
+          - matchPattern: "*" # <-- LA CLAVE: Forzar inspección
+
+  # --- REGLA 2: Permitir la salida a Google.com ---
+  # Esta regla ahora funcionará, porque la Regla 1
+  # está "aprendiendo" las IPs de google.com para ella.
   - toFQDNs:
     - matchName: "google.com"
 ```
