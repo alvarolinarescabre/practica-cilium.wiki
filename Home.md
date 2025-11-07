@@ -504,58 +504,9 @@ kubectl exec -it -n cilium-labs $BACKEND_POD -- curl --connect-timeout 5 cilium.
 
 -----
 
-### Práctica 9: Política de Egress (a `kube-dns`)
-
-**Objetivo:** Un problema común es que al aplicar políticas de Egress, los pods pierden la resolución DNS. Debemos permitir explícitamente el tráfico a `core-dns`.
-
-#### Pasos a seguir
-
-1.  Crea una `CiliumNetworkPolicy` llamada `allow-dns`.
-2.  Debe seleccionar *todos* los pods (`{}`).
-3.  Debe definir una regla `egress` que permita `toEndpoints` con la *label* `k8s:io.kubernetes.pod.namespace=kube-system` Y `k8s:k8s-app=kube-dns`.
-4.  La regla debe ser para el puerto `53` (DNS) y protocolo `UDP`.
-5.  Aplica la política. (Esto asegura que la Práctica 8 siga funcionando).
-
-#### Solución
-
-<details>
-<summary>Ver Solución</summary>
-
-```yaml
-# Guarda esto como policy-05-allow-dns.yaml
-apiVersion: "cilium.io/v2"
-kind: CiliumNetworkPolicy
-metadata:
-  name: "allow-dns-queries"
-  namespace: cilium-labs
-spec:
-  endpointSelector: {} # A todos los pods
-  egress:
-  - toEndpoints:
-    - matchLabels:
-        "k8s:io.kubernetes.pod.namespace": "kube-system"
-        "k8s:k8s-app": "core-dns"
-    toPorts:
-    - ports:
-      - port: "53"
-        protocol: UDP
-```
-
-```bash
-# 5. Aplicar la política
-kubectl apply -f policy-05-allow-dns.yaml
-
-# Ahora la Práctica 8 (Egress a Google) funcionará de forma fiable
-# porque la resolución de 'google.com' está permitida.
-```
-
-</details>
-
------
-
 ## 🔥 Nivel Avanzado: Políticas L7 y Service Mesh
 
-### Práctica 10: Política L7 (HTTP)
+### Práctica 9: Política L7 (HTTP)
 
 **Objetivo:** Con L3/L4 ya permitido (Práctica 7), restringir `frontend` -\> `backend` para que solo permita peticiones `GET` al path `/` y deniegue `POST`.
 
@@ -616,7 +567,7 @@ kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -X POST http://backend-svc
 
 -----
 
-### Práctica 11: Visibilidad L7 con Hubble
+### Práctica 10: Visibilidad L7 con Hubble
 
 **Objetivo:** Usar Hubble para ver las peticiones HTTP (método, path, y código de respuesta) que acabamos de filtrar.
 
@@ -655,7 +606,7 @@ kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -X DELETE http://backend-s
 
 -----
 
-### Práctica 12: Política `ClusterWide` (Cluster-wide)
+### Práctica 11: Política `ClusterWide` (Cluster-wide)
 
 **Objetivo:** Crear una política que aplique a *todo* el clúster, no solo a un namespace. Ejemplo: Prohibir que *cualquier* pod (excepto los de `kube-system`) hable con el API Server.
 
@@ -768,7 +719,7 @@ spec:
 
 -----
 
-### Práctica 13: Habilitar Cilium Service Mesh (Sin Sidecar)
+### Práctica 12: Habilitar Cilium Service Mesh (Sin Sidecar)
 
 **Objetivo:** Habilitar el modo Service Mesh de Cilium para obtener métricas L7 avanzadas sin inyectar sidecars (como Istio).
 
@@ -808,7 +759,7 @@ kubectl delete pod -n cilium-labs client && kubectl apply -f labs-template.yaml
 
 -----
 
-### Práctica 14: Observabilidad L7 (Service Mesh)
+### Práctica 13: Observabilidad L7 (Service Mesh)
 
 **Objetivo:** Con Service Mesh habilitado, obtener métricas L7 (latencia, RPS, códigos 5xx) usando Hubble.
 
@@ -846,7 +797,7 @@ done
 
 -----
 
-### Práctica 15: Seguridad Service Mesh (mTLS)
+### Práctica 14: Seguridad Service Mesh (mTLS)
 
 **Objetivo:** Usar Cilium Service Mesh para forzar la encriptación mTLS (mutual TLS) entre `frontend` y `backend` sin cambiar el código de la aplicación.
 
