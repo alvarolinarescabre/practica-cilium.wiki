@@ -482,7 +482,7 @@ kubectl exec -it -n cilium-labs $BACKEND_POD -- curl --connect-timeout 5 cilium.
 
 ### Práctica 9: Política de Egress (a `kube-dns`)
 
-**Objetivo:** Un problema común es que al aplicar políticas de Egress, los pods pierden la resolución DNS. Debemos permitir explícitamente el tráfico a `kube-dns`.
+**Objetivo:** Un problema común es que al aplicar políticas de Egress, los pods pierden la resolución DNS. Debemos permitir explícitamente el tráfico a `core-dns`.
 
 #### Pasos a seguir
 
@@ -510,7 +510,7 @@ spec:
   - toEndpoints:
     - matchLabels:
         "k8s:io.kubernetes.pod.namespace": "kube-system"
-        "k8s:k8s-app": "kube-dns"
+        "k8s:k8s-app": "core-dns"
     toPorts:
     - ports:
       - port: "53"
