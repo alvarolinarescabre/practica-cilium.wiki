@@ -1,4 +1,4 @@
-# !Bienvenido a las Práctica des Cilium Network Policy!
+# !Bienvenido a las Práctica des Cilium!
 
 -----
 
@@ -249,13 +249,13 @@ cilium hubble ui
 kubectl exec -it -n cilium-labs client -- sh
 
 # 2. Curl a frontend (dentro del pod 'client')
-# curl http://frontend-svc
+curl http://frontend-svc
 # Expected: Verás la salida del echoserver
 
 # 3. Curl a backend (dentro del pod 'client')
-# curl http://backend-svc
+curl http://backend-svc
 # Expected: Verás la salida del echoserver
-# exit
+exit
 
 # 4. Entrar al pod frontend (primero, obtén el nombre del pod)
 FRONTEND_POD=$(kubectl get pods -n cilium-labs -l app=frontend -o jsonpath='{.items[0].metadata.name}')
