@@ -51,10 +51,10 @@ spec:
         tier: "1"
     spec:
       containers:
-      - name: echoserver
-        image: k8s.gcr.io/echoserver:1.10
+      - name: nginx
+        image: nginx:alpine
         ports:
-        - containerPort: 8080 # Ojo: el echoserver escucha en 8080, pero el service mapea 80 -> 8080
+        - containerPort: 80
           protocol: TCP
 ---
 apiVersion: apps/v1
@@ -74,12 +74,25 @@ spec:
         tier: "2"
     spec:
       containers:
-      - name: echoserver
-        image: k8s.gcr.io/echoserver:1.10
+      - name: nginx
+        image: nginx:alpine
         ports:
-        - containerPort: 8080
+        - containerPort: 80
           protocol: TCP
 ---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: cilium-labs
+  labels:
+    app: client
+    tier: "0"
+spec:
+  containers:
+  - name: curl
+    image: curlimages/curl
+    command: ["sleep", "3600"]
 apiVersion: v1
 kind: Pod
 metadata:
