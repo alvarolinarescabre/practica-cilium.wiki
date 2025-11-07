@@ -414,7 +414,7 @@ kubectl apply -f policy-03-frontend-to-backend.yaml
 # 6. Probar frontend -> backend (Funciona)
 FRONTEND_POD=$(kubectl get pods -n cilium-labs -l app=frontend -o jsonpath='{.items[0].metadata.name}')
 kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl http://backend-svc
-# Expected: Salida de echoserver
+# Expected: Salida de Nginx Web Page
 ```
 
 </details>
@@ -581,7 +581,7 @@ kubectl apply -f policy-03-frontend-to-backend.yaml # Re-aplicamos el YAML modif
 # 5. Probar GET (Funciona)
 FRONTEND_POD=$(kubectl get pods -n cilium-labs -l app=frontend -o jsonpath='{.items[0].metadata.name}')
 kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl http://backend-svc
-# Expected: Salida de echoserver
+# Expected: Salida de Nginx Web Page
 
 # 6. Probar POST (Falla)
 kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -X POST http://backend-svc
