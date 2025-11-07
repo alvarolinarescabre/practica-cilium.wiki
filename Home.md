@@ -357,7 +357,7 @@ kubectl apply -f policy-02-client-to-frontend.yaml
 
 # 5. Probar client -> frontend (Funciona)
 kubectl exec -it -n cilium-labs client -- curl --connect-timeout 5 http://frontend-svc
-# Expected: Salida de echoserver
+# Expected: Salida de Nginx Web Page
 
 # 6. Probar client -> backend (Falla)
 kubectl exec -it -n cilium-labs client -- curl --connect-timeout 5 http://backend-svc
