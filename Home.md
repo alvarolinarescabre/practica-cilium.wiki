@@ -396,14 +396,14 @@ metadata:
 spec:
   endpointSelector:
     matchLabels:
-      app: backend # Aplica esta política a 'backend'
+      app: backend
   ingress:
   - fromEndpoints:
     - matchLabels:
-        app: frontend # Permite tráfico DESDE 'frontend'
+        app: frontend
     toPorts:
     - ports:
-      - port: "80" # Y SÓLO al puerto 80...
+      - port: "80"
         protocol: TCP
 ```
 
