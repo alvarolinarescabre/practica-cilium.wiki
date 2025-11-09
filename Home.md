@@ -797,7 +797,7 @@ done
 
 -----
 
-### Práctica Extra:
+### Práctica 15: Network Policy Advanced
 
 La práctica es para securizar con Cilium Network Policy la comunicación entre `frontend` y `backend`, evitando que `hacker` se conecte al `backend`.
 
