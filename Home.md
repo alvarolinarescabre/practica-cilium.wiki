@@ -606,120 +606,7 @@ kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -X DELETE http://backend-s
 
 -----
 
-### Práctica 11: Política `ClusterWide` (Cluster-wide)
-
-**Objetivo:** Crear una política que aplique a *todo* el clúster, no solo a un namespace. Ejemplo: Prohibir que *cualquier* pod (excepto los de `kube-system`) hable con el API Server.
-
-#### Pasos a seguir
-
-1.  Crea un manifiesto para una `CiliumClusterwideNetworkPolicy` (CCNP).
-2.  El `endpointSelector` debe ser `{}` (todos los pods).
-3.  La regla `egress` debe denegar (`toEndpoints`) el tráfico al `endpoint` de `kube-apiserver`.
-      * *Nota*: Esto es peligroso. Una mejor práctica es:
-4.  Crea una CCNP que *deniegue* el acceso *desde* `cilium-labs` *hacia* `kube-system`.
-5.  Aplica la CCNP.
-6.  Verifica: Intenta hacer `curl` desde `client` al servicio `kube-dns` en `kube-system` (debería fallar, aunque la Práctica 9 lo permitía, esto tiene más prioridad o es más restrictivo).
-
-#### Solución
-
-<details>
-<summary>Ver Solución</summary>
-
-```yaml
-# Guarda esto como policy-06-clusterwide-deny.yaml
-# Denegar que 'cilium-labs' hable con 'kube-system'
-apiVersion: "cilium.io/v2"
-kind: CiliumClusterwideNetworkPolicy
-metadata:
-  name: "deny-labs-to-kube-system"
-spec:
-  # Aplica esta política a los pods de kube-system
-  endpointSelector:
-    matchLabels:
-      "k8s:io.kubernetes.pod.namespace": "kube-system"
-  # Deniega el ingreso DESDE cilium-labs
-  ingress:
-  - fromRequires:
-    - matchLabels:
-        "k8s:io.kubernetes.pod.namespace": "cilium-labs"
-    # ¡Importante! Poner una regla de ingreso vacía ({})
-    # en una política 'fromRequires' NO funciona como denegación.
-    # La forma correcta de denegar A->B es seleccionar B y
-    # NO permitir el ingreso desde A.
-    #
-    # Un enfoque más simple (Denegar Egress desde A hacia B):
-    # (Este YAML es el correcto)
-    endpointSelector:
-      matchLabels:
-        "k8s:io.kubernetes.pod.namespace": "cilium-labs"
-    egress:
-    # Permitir DNS (necesario)
-    - toEndpoints:
-      - matchLabels:
-          "k8s:k8s-app": "kube-dns"
-          "k8s:io.kubernetes.pod.namespace": "kube-system"
-      toPorts:
-      - ports:
-        - port: "53"
-          protocol: UDP
-    # Y permitir cualquier otra cosa EXCEPTO kube-system
-    # (Esto es complejo. Un 'default-deny' en Egress es más fácil)
-```
-
-*Nota de la Solución: Esta práctica es avanzada y compleja de definir correctamente sin romper el clúster. Un ejemplo más simple es:*
-
-```yaml
-# policy-06-clusterwide-deny-safer.yaml
-# Denegar que el pod 'client' (tier=0) hable con el API server
-# (Asumiendo que el API server tiene la label 'k8s-app=kube-apiserver')
-apiVersion: "cilium.io/v2"
-kind: CiliumClusterwideNetworkPolicy
-metadata:
-  name: "deny-client-to-apiserver"
-spec:
-  endpointSelector:
-    matchLabels:
-      "k8s:app": "kube-apiserver"
-      "k8s:io.kubernetes.pod.namespace": "kube-system"
-  ingress:
-  - fromEndpoints:
-    # Denegar desde 'client'
-    - matchLabels:
-        app: client
-        "k8s:io.kubernetes.pod.namespace": "cilium-labs"
-    # Esta sintaxis no existe (denegar desde).
-    # La forma correcta es:
-    # "Permitir desde CUALQUIERA EXCEPTO client"
-    # (Lo que es demasiado complejo para esta práctica)
-
-    # --- Solución Realista ---
-    # Apliquemos una política de Egress a 'client'
-    # que le prohíba hablar con el 'kubernetes' service.
-    # (Usamos una política normal, no ClusterWide, para esto)
-    
-    apiVersion: "cilium.io/v2"
-    kind: CiliumNetworkPolicy
-    metadata:
-      name: "deny-client-egress-to-apiserver"
-      namespace: cilium-labs
-    spec:
-      endpointSelector:
-        matchLabels:
-          app: client
-      egress:
-      - toEntities:
-        - "world" # Permitir salida al mundo (ej. Práctica 8)
-      # PERO... no añadimos "cluster" o "kube-apiserver"
-      # Si el 'default' es 'deny', esto fallará.
-      
-      # (La práctica CCNP es difícil de demostrar sin un setup complejo)
-```
-
-</details>
-
------
-
-### Práctica 12: Habilitar Cilium Service Mesh (Sin Sidecar)
+### Práctica 11: Habilitar Cilium Service Mesh (Sin Sidecar)
 
 **Objetivo:** Habilitar el modo Service Mesh de Cilium para obtener métricas L7 avanzadas sin inyectar sidecars (como Istio).
 
@@ -759,7 +646,7 @@ kubectl delete pod -n cilium-labs client && kubectl apply -f labs-template.yaml
 
 -----
 
-### Práctica 13: Observabilidad L7 (Service Mesh)
+### Práctica 12: Observabilidad L7 (Service Mesh)
 
 **Objetivo:** Con Service Mesh habilitado, obtener métricas L7 (latencia, RPS, códigos 5xx) usando Hubble.
 
@@ -797,7 +684,7 @@ done
 
 -----
 
-### Práctica 15: Network Policy Advanced
+### Práctica 13: Network Policy Advanced
 
 La práctica es para securizar con Cilium Network Policy la comunicación entre `frontend` y `backend`, evitando que `hacker` se conecte al `backend`.
 
