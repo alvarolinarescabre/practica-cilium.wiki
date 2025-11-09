@@ -1,4 +1,4 @@
-# !Bienvenido a las Práctica des Cilium!
+# !Bienvenido a las Práctica de Cilium!
 
 -----
 
