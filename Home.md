@@ -686,6 +686,8 @@ done
 
 ### Práctica 13: Network Policy Advanced
 
+#### Pasos a seguir
+
 La práctica es para securizar con Cilium Network Policy la comunicación entre `frontend` y `backend`, evitando que `hacker` se conecte al `backend`.
 
 - Preparamos el entorno para crear las **Network Policy**:
@@ -752,6 +754,7 @@ spec:
 kubectl apply -f <fichero-de-la-plantilla-anterior>.yaml
 ```
 
+#### Solución
 <details>
 <summary>Ver Solución</summary>
 
