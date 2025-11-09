@@ -797,76 +797,9 @@ done
 
 -----
 
-### Práctica 14: Seguridad Service Mesh (mTLS)
+### Práctica Extra:
 
-**Objetivo:** Usar Cilium Service Mesh para forzar la encriptación mTLS (mutual TLS) entre `frontend` y `backend` sin cambiar el código de la aplicación.
-
-#### Pasos a seguir
-
-1.  Asegurarse de que Service Mesh (Práctica 13) esté activo.
-2.  Asegurarse de que Cilium tiene la gestión de certificados habilitada (o instalar `cert-manager`).
-3.  Crear una `CiliumNetworkPolicy` (o modificar la existente) para `backend`.
-4.  Añadir la sección `auth` (autenticación) al `ingress`.
-5.  Especificar `mode: "required"` y `type: "spire"` (o el que use Cilium).
-6.  Aplica la política.
-7.  Verifica: El tráfico (Práctica 14) sigue fluyendo, pero si inspeccionas el tráfico a nivel de nodo (con `tcpdump`), estará encriptado.
-
-#### Solución
-
-<details>
-<summary>Ver Solución</summary>
-
-```yaml
-# Modificamos policy-03-frontend-to-backend.yaml
-# (Asumiendo que los certificados se gestionan automáticamente)
-
-apiVersion: "cilium.io/v2"
-kind: CiliumNetworkPolicy
-metadata:
-  name: "allow-frontend-to-backend-mtls"
-  namespace: cilium-labs
-spec:
-  endpointSelector:
-    matchLabels:
-      app: backend
-  ingress:
-  - fromEndpoints:
-    - matchLabels:
-        app: frontend
-    toPorts:
-    - ports:
-      - port: "80"
-        protocol: TCP
-      rules:
-        http:
-        - method: "GET"
-          path: "/"
-        - method: "POST" # Permitamos POST para ver qué pasa
-          path: "/"
-    # Añadimos la sección de autenticación mTLS
-    auth:
-      mode: "required" # Requiere mTLS
-```
-
-```bash
-# 3. Aplicar la política
-kubectl apply -f policy-03-frontend-to-backend-mtls.yaml
-
-# 4. Verificar
-# El tráfico de 'frontend' a 'backend' ahora debe usar mTLS.
-# Si otro pod (ej. 'client') intenta acceder sin mTLS (y sin política),
-# será rechazado a nivel de autenticación (no solo de red).
-
-# 5. Probar desde 'client' (sin mTLS)
-kubectl exec -it -n cilium-labs client -- curl http://backend-svc
-# Expected: Debería fallar, "connection reset by peer" o similar,
-# porque 'client' no presenta un certificado SPIFFE válido.
-```
-</details>
-
------
-
-(extra) La práctica es para securizar con Cilium Network Policy la comunicación entre `frontend` y `backend`, evitando que `hacker` se conecte al `backend`.
+La práctica es para securizar con Cilium Network Policy la comunicación entre `frontend` y `backend`, evitando que `hacker` se conecte al `backend`.
 
 - Preparamos el entorno para crear las **Network Policy**:
 
