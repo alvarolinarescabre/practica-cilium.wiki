@@ -652,20 +652,26 @@ cilium clustermesh enable --service-type NodePort
 kubectl rollout restart daemonset -n kube-system cilium
 kubectl rollout restart daemonset -n kube-system cilium-envoy
 kubectl rollout restart deployment -n kube-system cilium-operator
+```
 
 # (Esperar a que 'cilium status' vuelva a OK)
 
+```bash
 # 2. Anotar el namespace
 kubectl annotate ns cilium-labs cilium.io/service-mesh-enabled=true
+```
 
+```bash
 # 3. Reiniciar los pods para que Cilium aplique la configuración
 kubectl rollout restart deployment -n cilium-labs frontend
 kubectl rollout restart deployment -n cilium-labs backend
+```
+```bash
 # (El pod 'client' también debe reiniciarse)
 kubectl delete pod -n cilium-labs client && kubectl apply -f labs-template.yaml
+```
 
 # 4. Verificar
-
 ```bash
 cilium status --wait
 ```
