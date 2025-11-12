@@ -521,7 +521,7 @@ kubectl exec -it -n cilium-labs $BACKEND_POD -- curl --connect-timeout 5 cilium.
 
 #### Solución
 
-<details\>
+<details>
 <summary>Ver Solución</summary>
 
 ```yaml
