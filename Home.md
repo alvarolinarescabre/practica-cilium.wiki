@@ -670,8 +670,6 @@ kubectl delete pod -n cilium-labs client && kubectl apply -f labs-template.yaml
 cilium status --wait
 ```
 
-```
-
 </details>
 
 -----
