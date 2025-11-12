@@ -612,10 +612,9 @@ kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -X DELETE http://backend-s
 
 #### Pasos a seguir
 
-1.  Asegurarse de que la instalación de Cilium soporta Service Mesh (generalmente requiere `enable-servicemesh-beta=true` o similar durante el `cilium install` o `upgrade`).
+1.  Asegurarse de que la instalación de Cilium soporta Service Mesh.
 2.  Anotar el namespace `cilium-labs` para que Cilium lo gestione.
-3.  (Opcional) Habilitar L7 Ingress/Gateway.
-4.  Reiniciar los pods del namespace para que Cilium intercepte el tráfico.
+3.  Reiniciar los pods del namespace para que Cilium intercepte el tráfico.
 
 #### Solución
 
