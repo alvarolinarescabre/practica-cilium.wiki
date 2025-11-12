@@ -665,7 +665,11 @@ kubectl rollout restart deployment -n cilium-labs backend
 kubectl delete pod -n cilium-labs client && kubectl apply -f labs-template.yaml
 
 # 4. Verificar
-# (No hay salida directa, pero ahora podemos hacer Prácticas 12)
+
+```bash
+cilium status --wait
+```
+
 ```
 
 </details>
