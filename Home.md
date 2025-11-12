@@ -625,7 +625,12 @@ kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -X DELETE http://backend-s
 ```bash
 # 1. Actualizar Cilium para habilitar Service Mesh (si no se hizo)
 # NOTA: Esto puede causar disrupción.
-cilium upgrade --set serviceMesh.enabled=true
+cilium upgrade --set cluster.id=11 --set cluster.name=minikube
+cilium clustermesh enable --service-type NodePort
+
+kubectl rollout restart daemonset -n kube-system cilium
+kubectl rollout restart daemonset -n kube-system cilium-envoy
+kubectl rollout restart deployment -n kube-system cilium-operator
 
 # (Esperar a que 'cilium status' vuelva a OK)
 
