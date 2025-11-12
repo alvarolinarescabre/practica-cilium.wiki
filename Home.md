@@ -622,6 +622,28 @@ kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -X DELETE http://backend-s
 <details>
 <summary>Ver Solución</summary>
 
+0. Actualizar el **sysctl** de minikube:
+
+```bash
+minikube ssh
+sudo sysctl -w fs.inotify.max_user_watches=2099999999
+sudo sysctl -w fs.inotify.max_user_instances=2099999999
+sudo sysctl -w fs.inotify.max_queued_events=2099999999
+exit
+
+minikube ssh --node="minikube-m02"
+sudo sysctl -w fs.inotify.max_user_watches=2099999999
+sudo sysctl -w fs.inotify.max_user_instances=2099999999
+sudo sysctl -w fs.inotify.max_queued_events=2099999999
+exit
+
+minikube ssh --node="minikube-m03"
+sudo sysctl -w fs.inotify.max_user_watches=2099999999
+sudo sysctl -w fs.inotify.max_user_instances=2099999999
+sudo sysctl -w fs.inotify.max_queued_events=2099999999
+exit
+```
+
 ```bash
 # 1. Actualizar Cilium para habilitar Service Mesh (si no se hizo)
 # NOTA: Esto puede causar disrupción.
