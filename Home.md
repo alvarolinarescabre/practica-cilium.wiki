@@ -621,9 +621,8 @@ kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -X DELETE http://backend-s
 <details>
 <summary>Ver Solución</summary>
 
-0. Actualizar el **sysctl** de minikube:
-
 ```bash
+# 0. Actualizar el **sysctl** de minikube:
 minikube ssh
 sudo sysctl -w fs.inotify.max_user_watches=2099999999
 sudo sysctl -w fs.inotify.max_user_instances=2099999999
@@ -654,8 +653,6 @@ kubectl rollout restart daemonset -n kube-system cilium-envoy
 kubectl rollout restart deployment -n kube-system cilium-operator
 ```
 
-# (Esperar a que 'cilium status' vuelva a OK)
-
 ```bash
 # 2. Anotar el namespace
 kubectl annotate ns cilium-labs cilium.io/service-mesh-enabled=true
@@ -666,13 +663,14 @@ kubectl annotate ns cilium-labs cilium.io/service-mesh-enabled=true
 kubectl rollout restart deployment -n cilium-labs frontend
 kubectl rollout restart deployment -n cilium-labs backend
 ```
+
 ```bash
 # (El pod 'client' también debe reiniciarse)
 kubectl delete pod -n cilium-labs client && kubectl apply -f labs-template.yaml
 ```
 
-# 4. Verificar
 ```bash
+# 4. Verificar
 cilium status --wait
 ```
 
