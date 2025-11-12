@@ -672,45 +672,7 @@ kubectl delete pod -n cilium-labs client && kubectl apply -f labs-template.yaml
 
 -----
 
-### Práctica 12: Observabilidad L7 (Service Mesh)
-
-**Objetivo:** Con Service Mesh habilitado, obtener métricas L7 (latencia, RPS, códigos 5xx) usando Hubble.
-
-#### Pasos a seguir
-
-1.  Abre Hubble UI.
-2.  Genera tráfico (Práctica 10 y 11).
-3.  Selecciona el servicio `backend-svc` en Hubble.
-4.  En el panel, busca la pestaña de "Service Mesh" o "Metrics".
-5.  Observa las latencias (P50, P90, P99), tasa de errores y peticiones por segundo (RPS).
-
-#### Solución
-
-<details>
-<summary>Ver Solución</summary>
-
-```bash
-# Esta práctica es 100% visual en la UI de Hubble.
-
-# 1. Abre http://localhost:12000
-# 2. Genera tráfico (en bucle para ver métricas)
-FRONTEND_POD=$(kubectl get pods -n cilium-labs -l app=frontend -o jsonpath='{.items[0].metadata.name}')
-while true; do
-    kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -s -o /dev/null http://backend-svc
-    kubectl exec -it -n cilium-labs $FRONTEND_POD -- curl -s -o /dev/null -X POST http://backend-svc
-    sleep 0.5
-done
-
-# 3. Observa Hubble.
-# (Verás métricas detalladas de HTTP que no estaban disponibles antes,
-# como latencias de P90+, separadas por método y path).
-```
-
-</details>
-
------
-
-### Práctica 13: Network Policy Advanced
+### Práctica 12: Network Policy Advanced
 
 #### Pasos a seguir
 
